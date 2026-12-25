@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="starting">Запуск…</string>
+    <string name="channel_name">Подмена GPS</string>
+    <string name="running_title">FakeGPS работает</string>
+    <string name="action_stop">Стоп</string>
+    <string name="action_pause">Пауза</string>
+    <string name="action_resume">Продолжить</string>
+    <string name="route_paused">Маршрут на паузе</string>
+    <string name="route_moving">Движение по маршруту</string>
+    <string name="err_select_mock">Выберите FakeGPS как приложение для фиктивных местоположений</string>
+    <string name="err_start">Не удалось запустить подмену</string>
+    <string name="err_revoked">Подмена остановлена: доступ к фиктивным местоположениям отозван</string>
+    <string name="overlay_needed">Разрешите FakeGPS показываться поверх других приложений</string>
+    <string name="err_joystick">Не удалось показать джойстик</string>
+    <string name="no_app">Не найдено подходящее приложение</string>
+    <string name="saved">Сохранено</string>
+    <string name="file_error">Ошибка файла</string>
+    <string name="share_title">Поделиться</string>
+</resources>

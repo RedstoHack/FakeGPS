@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FakeGPS</string>
+    <string name="starting">Starting…</string>
+    <string name="channel_name">GPS mocking</string>
+    <string name="running_title">FakeGPS is running</string>
+    <string name="action_stop">Stop</string>
+    <string name="action_pause">Pause</string>
+    <string name="action_resume">Resume</string>
+    <string name="route_paused">Route paused</string>
+    <string name="route_moving">Moving along the route</string>
+    <string name="err_select_mock">Select FakeGPS as the mock location app</string>
+    <string name="err_start">Could not start mocking</string>
+    <string name="err_revoked">Stopped: mock location access was revoked</string>
+    <string name="overlay_needed">Allow FakeGPS to display over other apps</string>
+    <string name="err_joystick">Could not show the joystick</string>
+    <string name="no_app">No suitable app found</string>
+    <string name="saved">Saved</string>
+    <string name="file_error">File error</string>
+    <string name="share_title">Share</string>
+</resources>

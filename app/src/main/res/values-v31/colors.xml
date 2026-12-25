@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="material_icon_bg">@android:color/system_accent1_100</color>
+    <color name="material_icon_fg">@android:color/system_accent1_900</color>
+    <color name="material_accent">@android:color/system_accent1_600</color>
+</resources>

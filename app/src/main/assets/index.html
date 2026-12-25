@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org https://server.arcgisonline.com; connect-src https://nominatim.openstreetmap.org">
+<title>FakeGPS</title>
+<link rel="stylesheet" href="leaflet/leaflet.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="map"></div>
+
+<div id="top">
+  <form id="search" class="surface">
+    <input id="query" type="search" data-ph="search_hint" autocomplete="off" enterkeyhint="search">
+    <button class="icon" type="submit" data-label="find"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.8l-.3-.3A6.5 6.5 0 1 0 13.700 14.400l.3.3v.8l5 5 1.500-1.500zm-6 0a4.500 4.500 0 1 1 0-9 4.500 4.500 0 0 1 0 9z"/></svg></button>
+    <button class="icon" type="button" id="openSaved" data-label="saved"><svg viewBox="0 0 24 24"><path d="M12 17.300 18.200 21l-1.600-7L22 9.200l-7.200-.6L12 2 9.200 8.600 2 9.200 7.500 14l-1.700 7z"/></svg></button>
+    <button class="icon" type="button" id="openSettings" data-label="settings"><svg viewBox="0 0 24 24"><path d="M3 6h10v2H3zm14 0h4v2h-4zm-2-2h2v6h-2zM3 16h4v2H3zm8 0h10v2H11zm-4-2h2v6H7z"/></svg></button>
+  </form>
+  <div class="segmented surface" id="modeSwitch">
+    <button data-mode="point" class="on" data-t="point"></button>
+    <button data-mode="route" data-t="route"></button>
+  </div>
+</div>
+
+<div id="bottom">
+  <div id="tools">
+    <button class="fab" id="layer" data-label="layer"><svg viewBox="0 0 24 24"><path d="m12 16-7.400-5.700L3 11.600l9 7 9-7-1.600-1.300zm0-2 7.400-5.700L21 7l-9-7-9 7 1.600 1.300z" transform="translate(0 2.500)"/></svg></button>
+    <button class="fab" id="joystick" data-label="joystick"><svg viewBox="0 0 24 24"><path d="M12 2 8 6h8zM2 12l4 4V8zm20 0-4-4v8zm-10 10 4-4H8zm0-13a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg></button>
+    <button class="fab" id="center" data-label="center"><svg viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm9 3h-2.100A7 7 0 0 0 13 5.100V3h-2v2.100A7 7 0 0 0 5.100 11H3v2h2.100a7 7 0 0 0 5.900 5.900V21h2v-2.100a7 7 0 0 0 5.900-5.900H21zm-9 6a5 5 0 1 1 0-10 5 5 0 0 1 0 10z"/></svg></button>
+  </div>
+  <div class="surface card">
+    <button id="warning" class="warning" hidden data-t="warning"></button>
+    <div class="row">
+      <div class="grow"><div id="title" class="title"></div><div id="subtitle" class="muted"></div></div>
+      <button class="icon" id="addFavorite" data-label="add_fav"><svg viewBox="0 0 24 24"><path d="M17 3H7a2 2 0 0 0-2 2v16l7-3 7 3V5a2 2 0 0 0-2-2zm-1 8h-3v3h-2v-3H8V9h3V6h2v3h3z"/></svg></button>
+      <button class="icon" id="share" data-label="share"><svg viewBox="0 0 24 24"><path d="M18 16a3 3 0 0 0-2 .800L8.900 12.700a3 3 0 0 0 0-1.400L16 7.200A3 3 0 1 0 15 5v.700L7.900 9.800a3 3 0 1 0 0 4.400l7.100 4.200v.600a3 3 0 1 0 3-3z"/></svg></button>
+    </div>
+    <div id="routePanel" hidden>
+      <div class="chips" id="speeds">
+        <button data-speed="5" data-t="walk"></button>
+        <button data-speed="15" data-t="bike"></button>
+        <button data-speed="60" data-t="car"></button>
+        <button data-speed="800" data-t="plane"></button>
+      </div>
+      <div class="row">
+        <label class="field"><span data-t="speed_field"></span><input id="speed" type="number" min="0.1" max="3000" step="any" inputmode="decimal"></label>
+        <label class="field grow"><span data-t="repeat"></span><select id="repeat"><option value="0" data-t="once"></option><option value="1" data-t="loop"></option><option value="2" data-t="pingpong"></option></select></label>
+      </div>
+      <div class="row">
+        <button class="text" id="undo" data-t="undo"></button>
+        <button class="text" id="clear" data-t="clear"></button>
+      </div>
+    </div>
+    <div class="row">
+      <button class="tonal" id="pause" hidden></button>
+      <button class="tonal" id="teleport" hidden></button>
+      <button class="filled grow" id="toggle"></button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" role="status" hidden></div>
+
+<div id="sheet" hidden>
+  <div class="surface panel">
+    <div class="row"><div class="title grow" id="sheetTitle"></div><button class="text" id="sheetClose" data-t="close"></button></div>
+    <div id="sheetBody"></div>
+  </div>
+</div>
+
+<script src="leaflet/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
