@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FakeGPS</title>
+<meta name="description" content="FakeGPS — подмена местоположения на Android: любая точка, маршруты и джойстик.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#f6f4f3;--card:#fff;--text:#221f1f;--muted:#6b6566;--accent:#a93e39;--on:#fff;--line:#e2dddc;--hero:#8e9297;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#1a191b;--card:#242225;--text:#ece8e8;--muted:#aca5a6;--accent:#ffb4ac;--on:#4a100e;--line:#38353a;--hero:#3c3e43;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.55 system-ui,Roboto,sans-serif;background:var(--bg);color:var(--text)}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+header{background:var(--hero);color:#fff}
+nav{display:flex;justify-content:space-between;align-items:center;padding-top:16px;font-weight:600}
+nav span{display:flex;align-items:center;gap:10px}nav img{width:36px;height:36px}
+nav button{font:inherit;color:#fff;background:none;border:1px solid #fff8;border-radius:20px;padding:5px 14px;cursor:pointer}
+.hero{display:grid;grid-template-columns:1fr 280px;gap:40px;align-items:end;padding-top:40px}
+.hero>div{align-self:center;padding-bottom:40px}
+h1{font-size:clamp(32px,6vw,52px);line-height:1.1;margin:0 0 16px}
+.hero img{width:100%;display:block;border:8px solid #202124;border-bottom:0;border-radius:36px 36px 0 0;height:460px;object-fit:cover;object-position:top}
+.btn{display:inline-block;background:#c9524a;color:#fff;text-decoration:none;font-weight:600;padding:14px 28px;border-radius:28px;margin-top:10px}
+.btn[aria-disabled]{background:#0004;cursor:default}
+.small{font-size:14px;opacity:.85}
+h2{font-size:28px;margin:56px 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px}
+.card h3{margin:0 0 6px;font-size:18px;color:var(--accent)}.card p{margin:0;color:var(--muted)}
+.shots{display:flex;gap:18px;overflow-x:auto;padding-bottom:10px}
+.shots img{width:260px;flex:none;margin:0 auto;border-radius:28px;border:1px solid var(--line)}
+ol{padding-left:22px}li{margin-bottom:10px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600}details p{margin:8px 0 0;color:var(--muted)}
+footer{margin-top:56px;border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:14px}
+a{color:var(--accent)}
+@media (max-width:700px){.hero{grid-template-columns:1fr;gap:0}.hero img{max-width:280px;margin:0 auto;height:380px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav><span><img src="icon.svg" alt="">FakeGPS</span><button id="lang" type="button">English</button></nav>
+    <div class="hero">
+      <div>
+        <h1 data-ru="Любая точка планеты на вашем Android" data-en="Put your Android anywhere on Earth"></h1>
+        <p data-ru="FakeGPS подменяет местоположение: выберите место на карте, постройте маршрут или управляйте джойстиком." data-en="FakeGPS mocks your location: pick a place on the map, build a route or steer with a joystick."></p>
+        <a class="btn" id="apk" href="FakeGPS-1.0.apk" download data-ru="Скачать APK" data-en="Download APK"></a>
+        <p class="small" data-ru="Версия 1.0 · Android 7.0 и новее · без рекламы и аналитики" data-en="Version 1.0 · Android 7.0 or newer · no ads, no analytics"></p>
+      </div>
+      <img data-shot="point" alt="FakeGPS">
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <h2 data-ru="Возможности" data-en="Features"></h2>
+  <div class="grid">
+    <div class="card"><h3 data-ru="Точка на карте" data-en="Point on the map"></h3><p data-ru="Нажмите на карту, найдите адрес или введите координаты." data-en="Tap the map, search an address or type coordinates."></p></div>
+    <div class="card"><h3 data-ru="Маршруты" data-en="Routes"></h3><p data-ru="Своя скорость, пауза, по кругу или туда-обратно." data-en="Any speed, pause, loop or there and back."></p></div>
+    <div class="card"><h3 data-ru="Джойстик" data-en="Joystick"></h3><p data-ru="Плавающий джойстик поверх других приложений." data-en="A floating joystick over other apps."></p></div>
+    <div class="card"><h3 data-ru="Избранное и история" data-en="Favorites and history"></h3><p data-ru="Сохраняйте места и маршруты, переносите их файлом." data-en="Save places and routes, move them as a file."></p></div>
+    <div class="card"><h3 data-ru="Оформление" data-en="Appearance"></h3><p data-ru="Светлая и тёмная тема, Material с цветами обоев на Android 12+, русский и английский." data-en="Light and dark, Material with wallpaper colors on Android 12+, Russian and English."></p></div>
+    <div class="card"><h3 data-ru="Настройки GPS" data-en="GPS settings"></h3><p data-ru="Точность, высота, интервал обновления, случайное дрожание, запуск после перезагрузки." data-en="Accuracy, altitude, update interval, random jitter, start after reboot."></p></div>
+  </div>
+  <h2 data-ru="Экраны" data-en="Screens"></h2>
+  <div class="shots">
+    <img data-shot="point" alt="" loading="lazy"><img data-shot="route" alt="" loading="lazy"><img data-shot="settings" alt="" loading="lazy">
+  </div>
+  <p class="small" data-ru="Карта на снимках схематичная." data-en="The map in these screenshots is schematic."></p>
+  <h2 data-ru="Как начать" data-en="Getting started"></h2>
+  <ol>
+    <li data-ru="Скачайте APK и разрешите установку из этого источника." data-en="Download the APK and allow installation from this source."></li>
+    <li data-ru="Откройте «О телефоне» и 7 раз нажмите на «Номер сборки»." data-en="Open “About phone” and tap “Build number” 7 times."></li>
+    <li data-ru="В меню «Для разработчиков» выберите FakeGPS в пункте «Приложение для фиктивных местоположений»." data-en="In “Developer options” set FakeGPS as the mock location app."></li>
+    <li data-ru="Выберите место и нажмите «Старт»." data-en="Choose a place and press “Start”."></li>
+  </ol>
+  <h2 data-ru="Вопросы" data-en="Questions"></h2>
+  <details><summary data-ru="Подмена отключается сама" data-en="Mocking stops by itself"></summary><p data-ru="Снимите для FakeGPS ограничения батареи в настройках телефона." data-en="Turn off battery restrictions for FakeGPS in the phone settings."></p></details>
+  <details><summary data-ru="Сработает ли в любом приложении?" data-en="Will it work in every app?"></summary><p data-ru="Нет. Приложения могут распознавать фиктивное местоположение, а их правила могут запрещать подмену." data-en="No. Apps can detect mock locations, and their terms may forbid spoofing."></p></details>
+  <details><summary data-ru="Какие данные уходят в интернет?" data-en="What goes over the internet?"></summary><p data-ru="Загрузка карт с серверов OpenStreetMap и Esri и поисковые запросы в Nominatim. Избранное и история хранятся на телефоне." data-en="Map tiles are loaded from OpenStreetMap and Esri, and search queries go to Nominatim. Favorites and history stay on the phone."></p></details>
+  <footer>FakeGPS 1.0</footer>
+</main>
+<script>
+(function(){
+  var button=document.getElementById('lang'),apk=document.getElementById('apk'),lang,missing=false;
+  try{lang=localStorage.getItem('lang')}catch(e){}
+  if(lang!=='ru'&&lang!=='en')lang=(navigator.language||'').toLowerCase().indexOf('ru')===0?'ru':'en';
+  function apply(){
+    document.documentElement.lang=lang;
+    document.querySelectorAll('[data-ru]').forEach(function(e){e.textContent=e.getAttribute('data-'+lang)});
+    document.querySelectorAll('[data-shot]').forEach(function(e){e.src='img/'+e.getAttribute('data-shot')+'-'+lang+'.jpg'});
+    if(missing)apk.textContent=lang==='ru'?'APK скоро появится':'APK coming soon';
+    button.textContent=lang==='ru'?'English':'Русский';
+  }
+  button.onclick=function(){lang=lang==='ru'?'en':'ru';try{localStorage.setItem('lang',lang)}catch(e){}apply()};
+  apply();
+  // пока APK не загружен в репозиторий, не ведём на страницу 404
+  if(location.protocol.indexOf('http')===0)fetch(apk.href,{method:'HEAD'}).then(function(r){
+    if(r.status===404){missing=true;apk.removeAttribute('href');apk.setAttribute('aria-disabled','true');apply()}
+  }).catch(function(){});
+})();
+</script>
+</body>
+</html>
