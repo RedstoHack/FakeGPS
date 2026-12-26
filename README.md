@@ -43,7 +43,7 @@ FakeGPS подменяет местоположение: выберите мес
 
 FakeGPS mocks your location: pick a place on the map, build a route or steer with a joystick.
 
-[Website](https://redstohack.github.io/FakeGPS/) · [Download APK](https://redstohack.github.io/FakeGPS/FakeGPS-1.0.apk)
+[Website](https://redstohack.github.io/FakeGPS/) · [Download APK](https://redstohack.github.io/FakeGPS/FakeGPS-1.0.apk) · [Русский](#fakegps)
 
 Version 1.0 · Android 7.0 or newer · no ads, no analytics
 
