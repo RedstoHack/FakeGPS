@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="https://redstohack.github.io/FakeGPS/icon.svg" width="120" alt="FakeGPS">
+</p>
+
 # FakeGPS
 
 **Любая точка планеты на вашем Android**
