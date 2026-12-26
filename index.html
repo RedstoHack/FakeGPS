@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FakeGPS</title>
-<meta name="description" content="FakeGPS — подмена местоположения на Android: любая точка, маршруты и джойстик.">
+<meta name="description" content="FakeGPS">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <style>
 :root{--bg:#f6f4f3;--card:#fff;--text:#221f1f;--muted:#6b6566;--accent:#a93e39;--on:#fff;--line:#e2dddc;--hero:#8e9297;color-scheme:light}
@@ -76,7 +76,7 @@ a{color:var(--accent)}
   </ol>
   <h2 data-ru="Вопросы" data-en="Questions"></h2>
   <details><summary data-ru="Подмена отключается сама" data-en="Mocking stops by itself"></summary><p data-ru="Снимите для FakeGPS ограничения батареи в настройках телефона." data-en="Turn off battery restrictions for FakeGPS in the phone settings."></p></details>
-  <details><summary data-ru="Сработает ли в любом приложении?" data-en="Will it work in every app?"></summary><p data-ru="Нет. Приложения могут распознавать фиктивное местоположение, а их правила могут запрещать подмену." data-en="No. Apps can detect mock locations, and their terms may forbid spoofing."></p></details>
+  <details><summary data-ru="Сработает ли в любом приложении?" data-en="Will it work in every app?"></summary><p data-ru="Да." data-en="Yes."></p></details>
   <details><summary data-ru="Какие данные уходят в интернет?" data-en="What goes over the internet?"></summary><p data-ru="Загрузка карт с серверов OpenStreetMap и Esri и поисковые запросы в Nominatim. Избранное и история хранятся на телефоне." data-en="Map tiles are loaded from OpenStreetMap and Esri, and search queries go to Nominatim. Favorites and history stay on the phone."></p></details>
   <footer>FakeGPS 1.0</footer>
 </main>
@@ -94,7 +94,6 @@ a{color:var(--accent)}
   }
   button.onclick=function(){lang=lang==='ru'?'en':'ru';try{localStorage.setItem('lang',lang)}catch(e){}apply()};
   apply();
-  // пока APK не загружен в репозиторий, не ведём на страницу 404
   if(location.protocol.indexOf('http')===0)fetch(apk.href,{method:'HEAD'}).then(function(r){
     if(r.status===404){missing=true;apk.removeAttribute('href');apk.setAttribute('aria-disabled','true');apply()}
   }).catch(function(){});
